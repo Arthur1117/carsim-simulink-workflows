@@ -249,7 +249,15 @@ class Engine:
                    'PRODUCT_ID CarSim','PRODUCT_VER 2021.0','VEHICLE_CODE i_i',
                    'EXT_MODEL_STEP 0.0005','PORTS_IMP 1,4','PORTS_EXP 1,6',
                    f'DLLFILE {self.prog.as_posix()}/Programs/solvers/carsim_64.dll','END']
-        (folder/'simfile.sim').write_text('\n'.join(simfile)+'\n',encoding='latin-1')
+        simtext = '\r\n'.join(simfile)+'\r\n'
+        try:
+            encoded = simtext.encode('mbcs')
+            if encoded.decode('mbcs') != simtext:
+                raise ValueError('CarSim path cannot round-trip through the Windows ANSI code page')
+        except ValueError as error:
+            raise WorkflowError('CAR_SIM_PATH_ENCODING',
+                                'Use paths representable by the Windows ANSI code page, or move the deployment to an ASCII path.') from error
+        (folder/'simfile.sim').write_bytes(encoded)
         job = {'id':experiment_id,'profile':'abs_split_mu','state':'prepared','folder':str(folder),
                'database':str(self.database),'program':str(self.prog),'stopTime':float(stop_time),
                'step':0.0005,'sourceBaseSHA256':profile['base_sha256'],'baseSHA256':sha256(copied_base),

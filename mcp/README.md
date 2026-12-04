@@ -2,6 +2,8 @@
 
 使用 Windows x64 和 Python 3.12。原项目验证过 CarSim 2021.0 和 MATLAB / Simulink R2025b。数据工具从本机的 CarSim 数据库复制出受管理的工作副本。闭环示例需要已授权的本地软件及 [MathWorks 官方 MATLAB MCP](https://github.com/matlab/matlab-mcp-server)，原项目使用 v0.15.0。
 
+在仓库根目录运行 `powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\Deploy.ps1` 可自动安装与验收。想逐项安装、复用既有配置或排查问题时，可按下面的步骤操作。详见 [部署指南](../docs/deployment.md)。
+
 ## 安装 MathWorks 官方工具
 
 请从 MathWorks 安装官方组件。MATLAB MCP Server 负责连接本机 MATLAB，MATLAB Agentic Toolkit 和 Simulink Agentic Toolkit 为 Codex 提供 MATLAB 和 Simulink 建模 Skills。自动运行 ABS 闭环需要官方 MATLAB MCP。只使用 CarSim 数据工具时，可以直接跳到 [安装与数据工具](#安装与数据工具)。

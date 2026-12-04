@@ -17,15 +17,29 @@ from mcp.client.stdio import stdio_client
 from core import Engine, WorkflowError, read_json, write_json
 
 
-async def matlab_execute(engine, folder):
-    settings = tomllib.loads(engine.local_path('codex_config').read_text(encoding='utf-8'))
-    matlab = settings['mcp_servers'][engine.config.get('matlab_server_name','matlab')]
-    args = list(matlab.get('args',[]))
-    args = [arg for arg in args if not arg.startswith('--matlab-session-mode')]
+def matlab_parameters(config_file, server_name='matlab'):
+    settings = tomllib.loads(config_file.read_text(encoding='utf-8-sig'))
+    matlab = settings['mcp_servers'][server_name]
+    # These options apply to starting a new session and conflict with existing mode.
+    excluded = {'--matlab-session-mode', '--matlab-root',
+                '--initial-working-folder', '--matlab-display-mode'}
+    args = []
+    source = iter(matlab.get('args', []))
+    for arg in source:
+        name, equals, _ = arg.partition('=')
+        if name in excluded:
+            if not equals:
+                next(source, None)
+        else:
+            args.append(arg)
     args.append('--matlab-session-mode=existing')
     env = os.environ.copy()
     env.update(matlab.get('env',{}))
-    parameters = StdioServerParameters(command=matlab['command'],args=args,env=env)
+    return StdioServerParameters(command=matlab['command'], args=args, env=env, cwd=matlab.get('cwd'))
+
+
+async def matlab_execute(engine, folder):
+    parameters = matlab_parameters(engine.local_path('codex_config'), engine.config.get('matlab_server_name','matlab'))
     started = time.perf_counter()
     with (folder/'matlab-mcp-stderr.log').open('w',encoding='utf-8') as error_log:
         async with stdio_client(parameters,errlog=error_log) as (read,write):
