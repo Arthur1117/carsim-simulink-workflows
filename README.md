@@ -4,10 +4,11 @@
 
 ## 用于自己的项目
 
-1. 下载仓库，将 `skills/carsim-2021-simulink` 整个目录复制到 Codex 的用户 Skills 目录（Windows 下通常是 `%USERPROFILE%/.codex/skills/`）。
-2. 在新对话中调用 `$carsim-2021-simulink`，提供自己的车辆来源、控制目标、工况、软件版本和交付位置。可先填 [项目起步模板](docs/project-start.md)。
-3. 先保留独立可检查的 Simulink 控制器和信号接口，再接入本机 CarSim 原生求解器。用小闭环核对模型、单位、通道顺序、有效参数与求解器日志，随后扩展到完整工况。
-4. 按项目需求交付运行入口、结果及复核记录。CPAR、图形与回放按各自的验收方法检查。
+1. 要让 Codex 连接 MATLAB 并辅助搭建 Simulink 模型，先按 [MathWorks 官方工具安装指南](mcp/README.md#安装-mathworks-官方工具) 安装 MATLAB MCP Server、MATLAB Agentic Toolkit 和 Simulink Agentic Toolkit。只查询 CarSim 数据的用户可以直接按 [CarSim MCP 安装步骤](mcp/README.md#安装与数据工具) 操作。
+2. 下载本仓库，将 `skills/carsim-2021-simulink` 整个目录复制到 Codex 的用户 Skills 目录（Windows 下通常是 `%USERPROFILE%/.codex/skills/`）。
+3. 在新对话中调用 `$carsim-2021-simulink`，提供自己的车辆来源、控制目标、工况、软件版本和交付位置。可先填 [项目起步模板](docs/project-start.md)。
+4. 先保留独立可检查的 Simulink 控制器和信号接口，再接入本机 CarSim 原生求解器。用小闭环核对模型、单位、通道顺序、有效参数与求解器日志，随后扩展到完整工况。
+5. 按项目需求交付运行入口、结果及复核记录。CPAR、图形与回放按各自的验收方法检查。
 
 [Skill 与参考资料](skills/carsim-2021-simulink/SKILL.md) · [FOISMC 应用案例](examples/foismc/README.md)
 
