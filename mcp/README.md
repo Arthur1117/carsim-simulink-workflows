@@ -2,6 +2,22 @@
 
 使用 Windows x64 和 Python 3.12。原项目验证过 CarSim 2021.0 和 MATLAB / Simulink R2025b。数据工具从本机的 CarSim 数据库复制出受管理的工作副本。闭环示例需要已授权的本地软件及 [MathWorks 官方 MATLAB MCP](https://github.com/matlab/matlab-mcp-server)，原项目使用 v0.15.0。
 
+## 安装 MathWorks 官方工具
+
+请从 MathWorks 安装官方组件。MATLAB MCP Server 负责连接本机 MATLAB，MATLAB Agentic Toolkit 和 Simulink Agentic Toolkit 为 Codex 提供 MATLAB 和 Simulink 建模 Skills。自动运行 ABS 闭环需要官方 MATLAB MCP。只使用 CarSim 数据工具时，可以直接跳到 [安装与数据工具](#安装与数据工具)。
+
+1. 从 [MathWorks Agentic Toolkit Installer](https://github.com/matlab/agentic-toolkit-installer#download-the-installer) 下载 Windows x64 安装器。在下载目录打开 PowerShell，运行以下命令。
+
+   ```powershell
+   .\agentic-toolkit-installer.exe install
+   ```
+
+2. 按安装器提示为 OpenAI Codex 配置 MATLAB Agentic Toolkit 和 Simulink Agentic Toolkit。建议选用户级配置，以便复用本项目默认的 `~/.codex/config.toml`。安装器也会配置 MATLAB MCP Server。运行 `.\agentic-toolkit-installer.exe status` 查看安装的组件和 Codex 配置。
+3. 打开准备联仿的 MATLAB，在命令窗口运行 `shareMATLABSession()`。重启 Codex 并新开对话，让它用 MATLAB MCP 执行 `version('-release')` 和 `computer('arch')`，核对返回 `2025b` 和 `win64`。在 MATLAB 中运行 `satk_doctor` 可检查 Simulink 工具包和会话共享状态。
+4. 自动联仿使用 `config.local.json` 里的 `codex_config` 和 `matlab_server_name` 来找到官方 MCP 配置。默认读取 `~/.codex/config.toml` 的 `[mcp_servers.matlab]`。如果注册在别的配置文件或使用了不同的服务名，填写实际路径和名称。重启 MATLAB 后，在新会话里再次运行 `shareMATLABSession()`。
+
+官方项目入口为 [MATLAB MCP Server](https://github.com/matlab/matlab-mcp-server)、[MATLAB Agentic Toolkit](https://github.com/matlab/matlab-agentic-toolkit) 和 [Simulink Agentic Toolkit](https://github.com/matlab/simulink-agentic-toolkit)。
+
 ## 安装与数据工具
 
 在 `mcp` 目录用 PowerShell 执行：
@@ -32,7 +48,7 @@ tool_timeout_sec = 600
 
 ## 可选闭环示例
 
-[准备自己的 ABS 示例输入和 Simulink 模型](../examples/abs/README.md)。MATLAB MCP 以 existing 模式连接已共享的 MATLAB 会话。准备完成后，调用 `run_closed_loop_workflow`，或运行：
+完成 [MathWorks 官方工具安装和会话验证](#安装-mathworks-官方工具)，再 [准备自己的 ABS 示例输入和 Simulink 模型](../examples/abs/README.md)。MATLAB MCP 以 `existing` 模式连接已共享的 MATLAB 会话。准备完成后，调用 `run_closed_loop_workflow`，或运行：
 
 ```powershell
 .\.venv\Scripts\python.exe cli.py run --label abs_check --mass 1150 --stop-time 2
